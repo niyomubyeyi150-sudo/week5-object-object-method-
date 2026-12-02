@@ -85,3 +85,38 @@ console.log(profile["name"]);
 const lookup = Object.fromEntries(cohort.map(student => [student.id, student.name]));
 console.log("========9========");
 console.log(lookup);
+ // References 
+ // 10. Demonstrate the reference bug: copy cohort[0] with =, change its city, show the original changed.
+let studentCopy = cohort[0];
+studentCopy.city = "Gitarama";
+console.log("========10========");
+console.log("Original:", cohort[0].city);
+console.log("Copy:", studentCopy.city);
+
+// 11. Fix it with spread. Then show that scores is still shared (shallow copy).
+let studentCopyFixed = { ...cohort[0] };
+console.log("========11========");
+console.log("Original:", cohort[0].city);
+console.log("Fixed Copy:", studentCopyFixed.city);
+
+//12. Fix it with structuredClone and prove the original is unchanged.
+let studentCopyStructured = structuredClone(cohort[0]);
+studentCopyStructured.city = "Gitarama";
+console.log("========12========");
+console.log("Original:", cohort[0].city);
+console.log("Structured Clone:", studentCopyStructured.city);
+
+// 13. Write updateScore(student, subject, value) that returns a new student with the new score, leaving the original untouched.
+function updateScore(student, subject, value) {
+    return {
+        ...student,
+        scores: {
+            ...student.scores,
+            [subject]: value
+        }
+    };
+}
+console.log("========13========");
+const updatedStudent = updateScore(cohort[0], "html", 100);
+console.log("Original:", cohort[0].scores.html);
+console.log("Updated:", updatedStudent.scores.html);
